@@ -346,9 +346,7 @@
       - id: urn:restorecommerce:acs:names:operation
         value: execution.evaluateFulfillments
   rules:
-    - administrator-permits-all-hr-scoped
-    - sales-permits-all-hr-scoped
-    - fallback-deny-all
+    - everyone-permits-all
   meta:
     owners:
       - id: urn:restorecommerce:acs:names:ownerIndicatoryEntity
