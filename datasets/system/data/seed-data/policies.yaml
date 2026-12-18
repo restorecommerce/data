@@ -452,6 +452,7 @@
     - sales-permits-all-hr-scoped
     - moderator-permits-all-hr-scoped
     - user-permits-read-owned
+    - permit-read-strict-scoped
     - fallback-deny-all
   meta:
     owners:
