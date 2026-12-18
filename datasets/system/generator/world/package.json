@@ -9,28 +9,29 @@
     "data"
   ],
   "dependencies": {
-    "@localazy/languages": "^2.0.3",
-    "@restorecommerce/rc-grpc-clients": "^5.1.54",
-    "@vvo/tzdb": "^6.161.0",
-    "argparse": "^2.0.1",
+    "@localazy/languages": "^2.1.0",
+    "@restorecommerce/rc-grpc-clients": "^5.2.6",
+    "@vvo/tzdb": "^6.212.0",
+    "argparse": "^3.0.4",
     "currency-list": "^1.0.8",
-    "dayjs": "^1.11.13",
-    "js-yaml": "^4.1.0",
+    "dayjs": "^1.11.23",
+    "js-yaml": "^5.6.0",
     "world-countries": "^5.1.0"
   },
   "devDependencies": {
-    "@restorecommerce/dev": "^0.0.13",
+    "@restorecommerce/dev": "^0.3.3",
     "@types/argparse": "^2.0.17",
     "@types/js-yaml": "^4.0.9",
-    "esbuild": "^0.25.9"
+    "@types/node": "^26.6.12",
+    "rimraf": "^6.1.5"
   },
   "scripts": {
-    "build:es": "esbuild ./src/transform.ts --bundle --platform=node --outfile=bin/transform.cjs --minify --tree-shaking=true --sourcemap=inline",
+    "build:es": "esbuild ./src/transform.ts --bundle --platform=node --outfile=dist/transform.cjs --minify --tree-shaking=true --sourcemap=inline",
     "build:tsc": "tsc -d",
-    "build:clean": "rimraf bin",
+    "build:clean": "rimraf dist",
     "build": "npm-run-all build:clean build:es",
     "generate": "npm-run-all build transform",
-    "transform": "node ./bin/transform.cjs"
+    "transform": "node ./dist/transform.cjs"
   },
   "engines": {
     "node": ">= 18.0.0"
